@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome!</title>
+<meta name="description" content="Nothing here yet.">
+<meta name="theme-color" content="#fbf8f4">
+<style>
+  /* ===== THEME: change these to re-skin the page ===== */
+  :root {
+    --bg: #fbf8f4;
+    --text: #2b2440;
+    --muted: #5f5873;
+    --glow-1: #ffa58c;   /* peach */
+    --glow-2: #a9b8ff;   /* periwinkle */
+    --glow-3: #f5a8de;   /* pink */
+    --glow-4: #9fe5cc;   /* mint */
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  /* =================================================== */
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); display: grid; place-items: center; overflow: hidden; -webkit-font-smoothing: antialiased; }
+  .sky { position: fixed; inset: -20%; filter: blur(60px) saturate(120%); pointer-events: none; }
+  .blob { position: absolute; width: 50vmax; height: 50vmax; border-radius: 50%; opacity: 1; }
+  .b1 { background: radial-gradient(circle, var(--glow-1), transparent 66%); top: 2%; left: 4%; animation: d1 24s ease-in-out infinite alternate; }
+  .b2 { background: radial-gradient(circle, var(--glow-2), transparent 66%); bottom: 0; right: 2%; animation: d2 28s ease-in-out infinite alternate; }
+  .b3 { background: radial-gradient(circle, var(--glow-3), transparent 66%); top: 32%; left: 38%; width: 38vmax; height: 38vmax; animation: d3 20s ease-in-out infinite alternate; }
+  .b4 { background: radial-gradient(circle, var(--glow-4), transparent 66%); bottom: 4%; left: 6%; width: 36vmax; height: 36vmax; animation: d2 32s ease-in-out infinite alternate-reverse; }
+  @keyframes d1 { to { transform: translate(22%, 18%) scale(1.12); } }
+  @keyframes d2 { to { transform: translate(-26%, -14%) scale(.92); } }
+  @keyframes d3 { to { transform: translate(-18%, 22%) scale(1.2); } }
+  .grain { position: fixed; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  main { position: relative; text-align: center; padding: 2rem 1.5rem; max-width: 44rem; }
+  h1 { margin: 0 0 1rem; font-weight: 700; letter-spacing: -.045em; line-height: 1; font-size: clamp(2.75rem, 10vw, 6.5rem); overflow-wrap: anywhere; }
+  p { margin: 0 auto; font-size: clamp(1.05rem, 2.4vw, 1.3rem); color: var(--muted); max-width: 30rem; line-height: 1.55; }
+  .hi { display: inline-block; margin-top: 2rem; font: inherit; color: var(--text); font-weight: 600; cursor: pointer;
+    border: 0; padding: 0 0 2px; background: linear-gradient(90deg, #e98a6f, #8f7cf0) bottom / 100% 2px no-repeat;
+    transition: background-size .2s, transform .15s; }
+  .hi:hover { background-size: 100% 5px; }
+  .hi:active { transform: scale(.95); }
+  .hi:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+  canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+
+  @media (prefers-reduced-motion: reduce) { .blob { animation: none; } .hi { transition: none; } }
+</style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main>
+    <!-- ===== CONTENT: edit the text below ===== -->
+    <h1>Welcome!</h1>
+    <p>You&rsquo;ve found a quiet little corner of the internet. Something might grow here one day.</p>
+    <button class="hi" type="button" data-confetti>Press for confetti</button>
+    <!-- ======================================== -->
+  </main>
+  <canvas class="confetti" aria-hidden="true"></canvas>
+  <script>
+    // Shows the real domain in the browser tab, so one file works on every site.
+    (function () {
+      var h = location.hostname.replace(/^www\./, "");
+      if (h && h !== "localhost" && !/^[\d.]+$/.test(h)) document.title = h;
+    })();
+
+    // Confetti: a burst from the button, in the page's own pastel colours. No libraries.
+    (function () {
+      var btn = document.querySelector("[data-confetti]"), cv = document.querySelector("canvas.confetti"), ctx = cv.getContext("2d");
+      var css = getComputedStyle(document.documentElement);
+      var colours = ["--glow-1", "--glow-2", "--glow-3", "--glow-4"].map(function (v) { return css.getPropertyValue(v).trim(); }).concat(["#e98a6f", "#8f7cf0", "#ffd36e"]);
+      var bits = [], running = false, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      function size() { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+      addEventListener("resize", size); size();
+
+      function burst() {
+        var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        var n = reduce ? 40 : 160;
+        for (var i = 0; i < n; i++) {
+          var a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.1, speed = (reduce ? 4 : 8) + Math.random() * (reduce ? 4 : 10);
+          bits.push({ x: x, y: y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, w: 6 + Math.random() * 6, h: 8 + Math.random() * 8,
+            rot: Math.random() * 6.3, vr: (Math.random() - .5) * .4, c: colours[i % colours.length], life: 0, round: Math.random() < .3 });
+        }
+        if (!running) { running = true; requestAnimationFrame(tick); }
+      }
+      function tick() {
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        bits = bits.filter(function (b) { return b.y < innerHeight + 40 && b.life < 400; });
+        bits.forEach(function (b) {
+          b.life++; b.vy += .25; b.vx *= .985; b.vy *= .985; b.x += b.vx; b.y += b.vy; b.rot += b.vr;
+          ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.rot); ctx.fillStyle = b.c;
+          if (b.round) { ctx.beginPath(); ctx.arc(0, 0, b.w / 2, 0, 6.3); ctx.fill(); }
+          else ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h * Math.abs(Math.cos(b.life / 8)) + 1);
+          ctx.restore();
+        });
+        if (bits.length) requestAnimationFrame(tick); else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+      }
+      btn.addEventListener("click", burst);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lumen.studio</title>
+<meta name="description" content="Something new is on its way.">
+<meta name="theme-color" content="#0d1117">
+<style>
+  /* ===== THEME: change these to re-skin the page ===== */
+  :root {
+    --bg: #0d1117;
+    --window: #161b22;
+    --text: #e6edf3;
+    --dim: #8b949e;
+    --accent: #3fb950;      /* prompt + cursor (try #f0b429 for amber) */
+    --link: #79c0ff;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  /* =================================================== */
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: radial-gradient(ellipse at top, #1b2330, var(--bg) 60%);
+    color: var(--text); font-family: var(--mono);
+    min-height: 100vh; min-height: 100dvh;
+    display: grid; place-items: center; padding: 1.25rem;
+    font-size: clamp(.9rem, 1.6vw, 1.05rem); line-height: 1.7;
+  }
+  .window {
+    width: min(100%, 44rem); background: var(--window); border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.08);
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(0,0,0,.4);
+    overflow: hidden;
+  }
+  .bar { display: flex; align-items: center; gap: .5rem; padding: .8rem 1rem; background: rgba(255,255,255,.03); border-bottom: 1px solid rgba(255,255,255,.06); }
+  .bar i { width: .75rem; height: .75rem; border-radius: 50%; background: #ff5f57; }
+  .bar i:nth-child(2) { background: #febc2e; } .bar i:nth-child(3) { background: #28c840; }
+  .bar span { margin-left: auto; margin-right: auto; color: var(--dim); font-size: .8rem; transform: translateX(-1.5rem); }
+  .screen { padding: clamp(1.25rem, 4vw, 2.25rem); min-height: 22rem; }
+
+  .line { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .cmd::before { content: "~ $ "; color: var(--accent); }
+  .out { color: var(--dim); margin-bottom: 1rem; }
+  h1.out { font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; color: var(--text); font-weight: 700; letter-spacing: -.02em; margin: .25rem 0 1rem; }
+  .out a { color: var(--link); text-decoration: none; border-bottom: 1px dashed currentColor; }
+  .out a:hover { color: var(--text); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .btn {
+    display: inline-block; margin-top: .25rem; padding: .55rem 1rem; border: 1px solid var(--accent); border-radius: 6px;
+    color: var(--accent) !important; border-bottom: 1px solid var(--accent) !important;
+  }
+  .btn:hover { background: var(--accent); color: var(--bg) !important; }
+  .cursor { display: inline-block; width: .6em; height: 1.15em; background: var(--accent); vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* typing states (added by JS only) */
+  .js .line { display: none; } .js .line.shown { display: block; }
+
+  .scan { position: fixed; inset: 0; pointer-events: none; opacity: .05;
+    background: repeating-linear-gradient(0deg, #000 0 1px, transparent 1px 3px); }
+
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+</style>
+</head>
+<body>
+  <div class="scan" aria-hidden="true"></div>
+  <main class="window">
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span data-domain>lumen.studio</span></div>
+    <div class="screen">
+      <!-- ===== CONTENT: edit the text below (each .cmd is "typed", each .out appears after) ===== -->
+      <p class="line cmd" aria-hidden="true">whoami</p>
+      <h1 class="line out" data-domain>lumen.studio</h1>
+      <p class="line cmd" aria-hidden="true">cat status.txt</p>
+      <p class="line out">Something new is compiling. Expect it soon.</p>
+      <p class="line cmd" aria-hidden="true">./say-hello</p>
+      <p class="line out"><a class="btn" href="mailto:hello@example.com">Get in touch</a></p>
+      <p class="line cmd" aria-hidden="true">ls links/</p>
+      <p class="line out"><a href="https://github.com/">github</a>   <a href="https://www.linkedin.com/">linkedin</a>   <a href="https://instagram.com/">instagram</a></p>
+      <!-- ======================================================================================= -->
+      <p class="line shown cmd" aria-hidden="true" id="prompt"><span class="cursor"></span></p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var h = location.hostname.replace(/^www\./, "");
+      if (h && h !== "localhost" && !/^[\d.]+$/.test(h)) {
+        document.querySelectorAll("[data-domain]").forEach(function (el) { el.textContent = h; });
+        document.title = h;
+      }
+
+      // Typewriter: commands type out, outputs appear. Skipped for reduced motion.
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) return;
+      document.documentElement.classList.add("js");
+      var lines = [].slice.call(document.querySelectorAll(".screen .line:not(#prompt)"));
+      var prompt = document.getElementById("prompt"), cursor = prompt.firstChild;
+      var i = 0;
+      function next() {
+        if (i >= lines.length) { prompt.style.display = "block"; return; }
+        var el = lines[i++];
+        if (el.classList.contains("cmd")) {
+          var text = el.textContent; el.textContent = ""; el.classList.add("shown");
+          el.appendChild(cursor); var n = 0;
+          (function type() {
+            if (n < text.length) { cursor.insertAdjacentText("beforebegin", text[n++]); setTimeout(type, 45 + Math.random() * 70); }
+            else setTimeout(function () { prompt.appendChild(cursor); next(); }, 280);
+          })();
+        } else { el.classList.add("shown"); setTimeout(next, 350); }
+      }
+      prompt.style.display = "none";
+      setTimeout(next, 500);
+    })();
+  </script>
+</body>
+</html>

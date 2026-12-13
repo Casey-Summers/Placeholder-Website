@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lumen.studio</title>
+<meta name="description" content="Something new is on its way.">
+<meta name="theme-color" content="#f4f4f1">
+<style>
+  /* ===== THEME: change these to re-skin the page ===== */
+  :root {
+    --bg: #f4f4f1;
+    --ink: #111111;
+    --muted: #5c5c58;
+    --accent: #e63312;   /* Swiss red */
+    --line: rgba(17,17,17,.08);
+    --font: "Helvetica Neue", Helvetica, "Inter", "Segoe UI", Arial, system-ui, sans-serif;
+    --pad: clamp(1.25rem, 4vw, 3rem);
+  }
+  /* =================================================== */
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--font);
+    min-height: 100vh; min-height: 100dvh; position: relative; overflow-x: hidden;
+  }
+  /* faint 12-column grid */
+  .grid { position: fixed; inset: 0 var(--pad); display: grid; grid-template-columns: repeat(12, 1fr); gap: 0; pointer-events: none; }
+  .grid i { border-left: 1px solid var(--line); } .grid i:last-child { border-right: 1px solid var(--line); }
+
+  .page {
+    position: relative; min-height: 100vh; min-height: 100dvh; padding: var(--pad);
+    display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: auto 1fr auto; gap: 2rem 0;
+  }
+  .label { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .5rem; }
+  .top { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); align-items: start; font-size: .9rem; }
+  .top > div { grid-column: span 3; padding-right: 1rem; }
+  .top p { margin: 0; }
+  .sq { display: inline-block; width: .7em; height: .7em; background: var(--accent); margin-right: .45em; vertical-align: baseline; }
+
+  h1 {
+    grid-column: 1 / -1; align-self: end; margin: 0;
+    font-size: clamp(3rem, 13vw, 13rem); font-weight: 700; letter-spacing: -.055em; line-height: .85;
+    overflow-wrap: anywhere;
+  }
+  h1 .dot { color: var(--accent); }
+
+  .bottom { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem 0; align-items: end; border-top: 2px solid var(--ink); padding-top: 1.25rem; }
+  .tagline { grid-column: 1 / span 6; margin: 0; font-size: clamp(1.15rem, 2.2vw, 1.6rem); line-height: 1.3; letter-spacing: -.01em; padding-right: 2rem; }
+  .contact { grid-column: 7 / span 3; }
+  .links { grid-column: 10 / span 3; list-style: none; margin: 0; padding: 0; }
+  .cta { font-size: 1.15rem; font-weight: 700; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
+  .cta .arr { display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; background: var(--accent); color: #fff; border-radius: 50%; transition: transform .25s; }
+  .cta:hover .arr { transform: rotate(-45deg); }
+  .links a { color: var(--ink); text-decoration: none; display: block; padding: .1rem 0; }
+  .links a:hover, .cta:hover { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .badge { position: absolute; top: calc(var(--pad) + 4.5rem); right: var(--pad); width: clamp(7rem, 14vw, 10rem); aspect-ratio: 1; }
+  .badge svg { width: 100%; height: 100%; animation: spin 18s linear infinite; }
+  .badge text { font-size: 10.5px; font-weight: 700; letter-spacing: 2.4px; fill: var(--ink); text-transform: uppercase; }
+  .badge::after { content: ""; position: absolute; inset: 38%; background: var(--accent); border-radius: 50%; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 760px) {
+    .top > div { grid-column: span 4; } .top { font-size: .8rem; }
+    .tagline { grid-column: 1 / -1; padding: 0; }
+    .contact { grid-column: 1 / span 6; } .links { grid-column: 7 / span 6; }
+    .badge { top: auto; bottom: 48%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .badge svg { animation: none; } .cta .arr { transition: none; } }
+</style>
+</head>
+<body>
+  <div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="badge" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><defs><path id="c" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs>
+      <text><textPath href="#c">Coming soon &#8226; Coming soon &#8226; Coming soon &#8226;</textPath></text></svg>
+  </div>
+
+  <div class="page">
+    <!-- ===== CONTENT: edit the text below ===== -->
+    <header class="top">
+      <div><p class="label">Status</p><p><span class="sq" aria-hidden="true"></span>In development</p></div>
+      <div><p class="label">Local time</p><p><time data-clock>--:--</time></p></div>
+      <div><p class="label">Year</p><p data-year>2026</p></div>
+    </header>
+
+    <h1 data-domain-label aria-label="lumen.studio"><span aria-hidden="true" data-domain-name>lumen</span><span class="dot" aria-hidden="true">.</span><span aria-hidden="true" data-domain-tld>studio</span></h1>
+
+    <footer class="bottom">
+      <p class="tagline">A new project is taking shape. Clear ideas, carefully made, launching soon.</p>
+      <div class="contact">
+        <p class="label">Contact</p>
+        <a class="cta" href="mailto:hello@example.com"><span class="arr" aria-hidden="true">&rarr;</span>Get in touch</a>
+      </div>
+      <ul class="links">
+        <li class="label">Elsewhere</li>
+        <li><a href="https://github.com/">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+        <li><a href="https://instagram.com/">Instagram</a></li>
+      </ul>
+    </footer>
+    <!-- ======================================== -->
+  </div>
+
+  <script>
+    (function () {
+      var h = location.hostname.replace(/^www\./, "");
+      if (h && h !== "localhost" && !/^[\d.]+$/.test(h)) {
+        var i = h.indexOf(".");
+        document.querySelector("[data-domain-name]").textContent = i > 0 ? h.slice(0, i) : h;
+        document.querySelector("[data-domain-tld]").textContent = i > 0 ? h.slice(i + 1) : "";
+        document.querySelector("[data-domain-label]").setAttribute("aria-label", h);
+        document.title = h;
+      }
+      document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+      var clock = document.querySelector("[data-clock]");
+      function tick() { clock.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
+      tick(); setInterval(tick, 10000);
+    })();
+  </script>
+</body>
+</html>

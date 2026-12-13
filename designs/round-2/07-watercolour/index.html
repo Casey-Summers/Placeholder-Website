@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lumen.studio</title>
+<meta name="description" content="Nothing here yet.">
+<meta name="theme-color" content="#fdfaf3">
+<style>
+  /* ===== THEME: change these to re-skin the page ===== */
+  :root {
+    --paper: #fdfaf3;
+    --ink: #2e2a3a;
+    --muted: #625c6e;
+    --wash-1: #f7a99b;   /* watercolour washes */
+    --wash-2: #9fc3f0;
+    --wash-3: #f4d58a;
+    --wash-4: #c3a6ec;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  /* =================================================== */
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); display: grid; place-items: center; overflow: hidden; }
+  /* painterly blobs: blurred circles pushed through a turbulence filter for ragged, bleeding edges */
+  .washes { position: fixed; inset: -10%; filter: url(#bleed) blur(18px); pointer-events: none; mix-blend-mode: multiply; }
+  .w { position: absolute; border-radius: 50%; opacity: .55; }
+  .w1 { background: var(--wash-1); width: 42vmax; height: 38vmax; top: 4%; left: 2%; animation: f1 30s ease-in-out infinite alternate; }
+  .w2 { background: var(--wash-2); width: 46vmax; height: 40vmax; bottom: 0; right: 0; animation: f2 34s ease-in-out infinite alternate; }
+  .w3 { background: var(--wash-3); width: 30vmax; height: 28vmax; top: 8%; right: 14%; animation: f1 26s ease-in-out infinite alternate-reverse; }
+  .w4 { background: var(--wash-4); width: 32vmax; height: 30vmax; bottom: 6%; left: 18%; animation: f2 28s ease-in-out infinite alternate-reverse; }
+  @keyframes f1 { to { transform: translate(10%, 12%) rotate(20deg) scale(1.08); } }
+  @keyframes f2 { to { transform: translate(-12%, -8%) rotate(-15deg) scale(.94); } }
+  .paper { position: fixed; inset: 0; pointer-events: none; opacity: .35; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='5'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"); }
+
+  main { position: relative; text-align: center; padding: 2rem 1.5rem; max-width: 42rem; }
+  .small { font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; line-height: 1;
+    font-size: clamp(3rem, 11vw, 7rem); margin: 1rem 0 1.25rem; overflow-wrap: anywhere; }
+  p.note { font-family: var(--serif); font-size: clamp(1.1rem, 2.4vw, 1.35rem); line-height: 1.55; color: var(--muted); margin: 0 auto; max-width: 28rem; }
+  .hi { display: inline-flex; align-items: center; gap: .5rem; margin-top: 2rem; color: var(--ink); text-decoration: none; font-family: var(--serif); font-style: italic; font-size: 1.15rem; }
+  .hi svg { width: 1.3em; height: 1.3em; transition: transform .3s; }
+  .hi:hover svg { transform: rotate(-12deg) scale(1.15); }
+  .hi span { border-bottom: 1px solid currentColor; }
+  .hi:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  footer { position: fixed; bottom: 1.25rem; width: 100%; text-align: center; font-size: .78rem; color: var(--muted); letter-spacing: .05em; }
+
+  @media (prefers-reduced-motion: reduce) { .w { animation: none; } .hi svg { transition: none; } }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="bleed"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="90"/></filter>
+  </svg>
+  <div class="washes" aria-hidden="true"><div class="w w1"></div><div class="w w2"></div><div class="w w3"></div><div class="w w4"></div></div>
+  <div class="paper" aria-hidden="true"></div>
+
+  <main>
+    <!-- ===== CONTENT: edit the text below ===== -->
+    <div class="small">a little place called</div>
+    <h1 data-domain>lumen.studio</h1>
+    <p class="note">The paint is still drying here. Nothing to see just yet, but thanks for wandering by.</p>
+    <a class="hi" href="mailto:hello@example.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
+      <span>Leave a note</span></a>
+    <!-- ======================================== -->
+  </main>
+  <footer>&copy; <span data-year>2026</span></footer>
+  <script>
+    // Shows the real domain automatically, so one file works on every site.
+    (function () {
+      var h = location.hostname.replace(/^www\./, "");
+      if (h && h !== "localhost" && !/^[\d.]+$/.test(h)) {
+        document.querySelectorAll("[data-domain]").forEach(function (el) { el.textContent = h; });
+        document.title = h;
+      }
+      document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lumen.studio</title>
+<meta name="description" content="Nothing here yet.">
+<meta name="theme-color" content="#f4f2fb">
+<style>
+  /* ===== THEME: change these to re-skin the page ===== */
+  :root {
+    --bg: #f4f2fb;
+    --text: #25233a;
+    --muted: #5c5a73;
+    --sheen-1: #ffd1e8;   /* iridescent colours, in order around the wheel */
+    --sheen-2: #cfe3ff;
+    --sheen-3: #d6fbe9;
+    --sheen-4: #fff2c7;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  /* =================================================== */
+  @property --a { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); display: grid; place-items: center; overflow: hidden; -webkit-font-smoothing: antialiased; }
+  .sheen { position: fixed; inset: -30%; pointer-events: none; filter: blur(60px);
+    background: conic-gradient(from var(--a) at 50% 55%, var(--sheen-1), var(--sheen-2), var(--sheen-3), var(--sheen-4), var(--sheen-1));
+    animation: turn 30s linear infinite; }
+  @keyframes turn { to { --a: 360deg; } }
+  .spot { position: fixed; width: 50vmax; height: 50vmax; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(255,255,255,.9), transparent 60%); left: 50%; top: 50%; transform: translate(-50%, -50%); transition: left .8s ease-out, top .8s ease-out; }
+
+  .card { position: relative; text-align: center; padding: clamp(2rem, 6vw, 3.5rem) clamp(1.5rem, 6vw, 4rem); margin: 1rem; max-width: 40rem;
+    border-radius: 28px; background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.95);
+    backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%);
+    box-shadow: 0 30px 60px -30px rgba(37,35,58,.25), inset 0 1px 0 rgba(255,255,255,.9); }
+  .mark { width: 3rem; height: 3rem; margin: 0 auto 1.25rem; border-radius: 50%;
+    background: conic-gradient(from var(--a), #ff9ccf, #8fb8ff, #8ff0c4, #ffe08a, #ff9ccf); box-shadow: inset 0 0 0 4px rgba(255,255,255,.7); }
+  h1 { margin: 0 0 .9rem; font-weight: 700; letter-spacing: -.04em; line-height: 1; font-size: clamp(2.5rem, 8.5vw, 5rem); overflow-wrap: anywhere;
+    background: linear-gradient(100deg, var(--text) 0 35%, #7b5ccf 50%, var(--text) 65% 100%) 0 0 / 300% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 7s ease-in-out infinite; }
+  @keyframes shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+  p { margin: 0 auto; font-size: clamp(1.05rem, 2.3vw, 1.2rem); color: var(--muted); max-width: 26rem; line-height: 1.55; }
+  .hi { display: inline-block; margin-top: 1.75rem; color: var(--text); text-decoration: none; font-weight: 600; font-size: .95rem;
+    padding: .65rem 1.3rem; border-radius: 99px; border: 1px solid rgba(37,35,58,.18); background: rgba(255,255,255,.6); transition: background .2s; }
+  .hi:hover { background: #fff; }
+  .hi:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+  footer { position: fixed; bottom: 1.25rem; width: 100%; text-align: center; font-size: .8rem; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) { .sheen, .mark, h1 { animation: none; } .spot { transition: none; } }
+</style>
+</head>
+<body>
+  <div class="sheen" aria-hidden="true"></div>
+  <div class="spot" aria-hidden="true"></div>
+
+  <main class="card">
+    <!-- ===== CONTENT: edit the text below ===== -->
+    <div class="mark" aria-hidden="true"></div>
+    <h1 data-domain>lumen.studio</h1>
+    <p>This one&rsquo;s mine. It&rsquo;s empty for now, but it&rsquo;s nice to have you here.</p>
+    <a class="hi" href="mailto:hello@example.com">Drop me a line</a>
+    <!-- ======================================== -->
+  </main>
+  <footer><span data-year>2026</span></footer>
+  <script>
+    // Shows the real domain automatically, so one file works on every site.
+    (function () {
+      var h = location.hostname.replace(/^www\./, "");
+      if (h && h !== "localhost" && !/^[\d.]+$/.test(h)) {
+        document.querySelectorAll("[data-domain]").forEach(function (el) { el.textContent = h; });
+        document.title = h;
+      }
+      document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+    })();
+  </script>
+  <script>
+    // A soft highlight drifts toward the pointer, like light on a pearl.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var s = document.querySelector(".spot");
+      addEventListener("pointermove", function (e) { s.style.left = e.clientX + "px"; s.style.top = e.clientY + "px"; });
+    }
+  </script>
+</body>
+</html>

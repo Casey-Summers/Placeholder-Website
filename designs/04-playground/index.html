@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lumen.studio</title>
+<meta name="description" content="Something new is on its way.">
+<meta name="theme-color" content="#fff4d6">
+<style>
+  /* ===== THEME: change these to re-skin the page ===== */
+  :root {
+    --bg: #fff4d6;
+    --ink: #1d1b4b;
+    --c1: #ff6b4a;   /* shape colours */
+    --c2: #4a7dff;
+    --c3: #ffc93c;
+    --c4: #2ec4a6;
+    --c5: #ff8fcf;
+    --font: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Arial Rounded MT Bold", system-ui, sans-serif;
+  }
+  /* =================================================== */
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--font);
+    display: grid; place-items: center; overflow: hidden;
+    background-image: radial-gradient(rgba(29,27,75,.12) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+  }
+  .shapes { position: fixed; inset: 0; pointer-events: none; }
+  .s { position: absolute; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .s > * { display: block; animation: bob 6s ease-in-out infinite alternate; }
+  .s:nth-child(2) > * { animation-duration: 7.5s; animation-delay: -2s; }
+  .s:nth-child(3) > * { animation-duration: 5.5s; animation-delay: -1s; }
+  .s:nth-child(4) > * { animation-duration: 8s; }
+  .s:nth-child(5) > * { animation-duration: 6.5s; animation-delay: -3s; }
+  .s:nth-child(6) > * { animation-duration: 9s; animation-delay: -4s; }
+  @keyframes bob { from { transform: translateY(-12px) rotate(-8deg); } to { transform: translateY(12px) rotate(10deg); } }
+
+  .circle { width: 14vmin; height: 14vmin; border-radius: 50%; background: var(--c1); border: 3px solid var(--ink); }
+  .pill { width: 22vmin; height: 8vmin; border-radius: 99px; background: var(--c2); border: 3px solid var(--ink); }
+  .square { width: 11vmin; height: 11vmin; border-radius: 22%; background: var(--c4); border: 3px solid var(--ink); }
+  .half { width: 16vmin; height: 8vmin; border-radius: 16vmin 16vmin 0 0; background: var(--c5); border: 3px solid var(--ink); }
+  svg.star, svg.squiggle { width: 15vmin; height: 15vmin; overflow: visible; }
+
+  main { position: relative; text-align: center; padding: 2rem 1.25rem; max-width: 52rem; }
+  .badge {
+    display: inline-block; background: var(--ink); color: var(--bg); font-weight: 800; font-size: .9rem;
+    padding: .4rem 1rem; border-radius: 99px; transform: rotate(-3deg); letter-spacing: .03em;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 10vw, 7rem); font-weight: 900; line-height: .95; letter-spacing: -.03em;
+    margin: 1.25rem 0 1rem; overflow-wrap: anywhere;
+  }
+  h1 .ch { display: inline-block; transition: transform .25s cubic-bezier(.3,1.8,.5,1), color .2s; }
+  h1 .ch:hover { transform: translateY(-.12em) rotate(-6deg) scale(1.08); color: var(--c1); }
+  .tagline { font-size: clamp(1.1rem, 2.6vw, 1.45rem); font-weight: 600; margin: 0 auto 2.25rem; max-width: 30rem; line-height: 1.45; }
+  .cta {
+    display: inline-block; font-weight: 800; font-size: 1.15rem; color: var(--ink); text-decoration: none;
+    background: var(--c3); padding: 1rem 2rem; border: 3px solid var(--ink); border-radius: 16px;
+    box-shadow: 6px 6px 0 var(--ink); transition: transform .12s, box-shadow .12s;
+  }
+  .cta:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+  .cta:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--ink); }
+  a:focus-visible { outline: 3px dashed var(--ink); outline-offset: 6px; }
+  .links { list-style: none; padding: 0; margin: 2.25rem 0 0; display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+  .links a {
+    display: inline-block; color: var(--ink); text-decoration: none; font-weight: 700; font-size: .95rem;
+    padding: .4rem .9rem; border: 2px solid var(--ink); border-radius: 99px; background: rgba(255,255,255,.6);
+  }
+  .links a:hover { background: var(--ink); color: var(--bg); }
+
+  .word { display: inline-block; white-space: nowrap; }
+  @media (max-width: 640px) { .s:nth-child(5), .s:nth-child(6) { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .s, .s > *, h1 .ch, .cta { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="shapes" aria-hidden="true">
+    <div class="s" data-depth="30" style="top:10%;left:8%"><div class="circle"></div></div>
+    <div class="s" data-depth="-20" style="top:14%;right:10%"><div class="pill"></div></div>
+    <div class="s" data-depth="45" style="bottom:12%;left:12%">
+      <svg class="star" viewBox="0 0 100 100"><path d="M50 4l13 30 33 3-25 22 8 33-29-17-29 17 8-33L4 37l33-3z" fill="var(--c3)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="s" data-depth="-35" style="bottom:16%;right:8%"><div class="square"></div></div>
+    <div class="s" data-depth="25" style="top:46%;left:2%"><div class="half"></div></div>
+    <div class="s" data-depth="-25" style="top:50%;right:3%">
+      <svg class="squiggle" viewBox="0 0 100 40"><path d="M4 20c8-16 16-16 24 0s16 16 24 0 16-16 24 0 16 16 20 0" fill="none" stroke="var(--c2)" stroke-width="8" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+
+  <main>
+    <!-- ===== CONTENT: edit the text below ===== -->
+    <span class="badge">Coming soon!</span>
+    <h1 data-domain data-split>lumen.studio</h1>
+    <p class="tagline">We&rsquo;re building something fun over here. Pop back soon, or come say hi.</p>
+    <a class="cta" href="mailto:hello@example.com">Say hi &#128075;</a>
+    <ul class="links">
+      <li><a href="https://github.com/">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+      <li><a href="https://instagram.com/">Instagram</a></li>
+    </ul>
+    <!-- ======================================== -->
+  </main>
+
+  <script>
+    (function () {
+      var h = location.hostname.replace(/^www\./, "");
+      if (h && h !== "localhost" && !/^[\d.]+$/.test(h)) {
+        document.querySelectorAll("[data-domain]").forEach(function (el) { el.textContent = h; });
+        document.title = h;
+      }
+      // Split heading into letters for the hover wiggle (screen readers still read the whole word).
+      var t = document.querySelector("[data-split]"), word = t.textContent;
+      t.setAttribute("aria-label", word); t.textContent = "";
+      // Letters are grouped so a long domain only wraps after a dot.
+      word.split(/(?<=\.)/).forEach(function (part) {
+        var w = document.createElement("span"); w.className = "word"; w.setAttribute("aria-hidden", "true");
+        part.split("").forEach(function (c) {
+          var s = document.createElement("span"); s.className = "ch"; s.textContent = c; w.appendChild(s);
+        });
+        t.appendChild(w);
+      });
+      // Shapes drift away from the pointer.
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var shapes = document.querySelectorAll(".s");
+      window.addEventListener("pointermove", function (e) {
+        var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+        shapes.forEach(function (s) { var d = +s.dataset.depth; s.style.transform = "translate(" + x * d + "px," + y * d + "px)"; });
+      });
+    })();
+  </script>
+</body>
+</html>

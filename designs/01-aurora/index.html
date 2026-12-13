@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lumen.studio</title>
+<meta name="description" content="Something new is on its way.">
+<meta name="theme-color" content="#0b0b14">
+<style>
+  /* ===== THEME: change these to re-skin the page ===== */
+  :root {
+    --bg: #0b0b14;
+    --text: #f4f3ff;
+    --muted: #b9b7d4;
+    --glow-1: #7c5cff;   /* aurora colours */
+    --glow-2: #00d4c8;
+    --glow-3: #ff5ca8;
+    --accent: #ffffff;   /* button */
+    --accent-text: #0b0b14;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --radius: 999px;
+  }
+  /* =================================================== */
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .sky { position: fixed; inset: -20%; filter: blur(80px) saturate(140%); opacity: .75; pointer-events: none; }
+  .blob { position: absolute; width: 55vmax; height: 55vmax; border-radius: 50%; mix-blend-mode: screen; }
+  .b1 { background: radial-gradient(circle, var(--glow-1), transparent 60%); top: 0; left: 5%; animation: drift1 22s ease-in-out infinite alternate; }
+  .b2 { background: radial-gradient(circle, var(--glow-2), transparent 60%); bottom: 0; right: 0; animation: drift2 26s ease-in-out infinite alternate; }
+  .b3 { background: radial-gradient(circle, var(--glow-3), transparent 60%); top: 30%; left: 35%; width: 40vmax; height: 40vmax; animation: drift3 18s ease-in-out infinite alternate; }
+  @keyframes drift1 { to { transform: translate(25%, 20%) scale(1.15); } }
+  @keyframes drift2 { to { transform: translate(-30%, -15%) scale(.9); } }
+  @keyframes drift3 { to { transform: translate(-20%, 25%) scale(1.25); } }
+  .grain { position: fixed; inset: 0; pointer-events: none; opacity: .08;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  main { position: relative; text-align: center; padding: 2rem 1.5rem; max-width: 46rem; }
+  .status {
+    display: inline-flex; align-items: center; gap: .6rem;
+    padding: .45rem 1rem; border-radius: var(--radius);
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    font-size: .85rem; letter-spacing: .02em; color: var(--muted);
+  }
+  .dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--glow-2); box-shadow: 0 0 0 0 var(--glow-2); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 .6rem transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+  h1 {
+    margin: 1.5rem 0 1rem; font-weight: 700; letter-spacing: -.04em; line-height: 1;
+    font-size: clamp(2.75rem, 10vw, 6.5rem);
+    background: linear-gradient(120deg, var(--text) 30%, var(--muted));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    overflow-wrap: anywhere;
+  }
+  p.tagline { margin: 0 auto 2.25rem; font-size: clamp(1.05rem, 2.4vw, 1.35rem); color: var(--muted); max-width: 32rem; line-height: 1.5; }
+  .cta {
+    display: inline-block; padding: 1rem 2rem; border-radius: var(--radius);
+    background: var(--accent); color: var(--accent-text); text-decoration: none; font-weight: 600;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 40px -10px var(--glow-1); }
+  .cta:focus-visible, .links a:focus-visible { outline: 2px solid var(--glow-2); outline-offset: 4px; }
+  .links { list-style: none; padding: 0; margin: 2.5rem 0 0; display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+  .links a { color: var(--muted); text-decoration: none; font-size: .95rem; border-bottom: 1px solid transparent; }
+  .links a:hover { color: var(--text); border-color: currentColor; }
+  footer { position: fixed; bottom: 1.25rem; width: 100%; text-align: center; font-size: .8rem; color: var(--muted); opacity: .7; }
+
+  @media (prefers-reduced-motion: reduce) { .blob, .dot { animation: none; } .cta { transition: none; } }
+</style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main>
+    <!-- ===== CONTENT: edit the text below ===== -->
+    <span class="status"><span class="dot" aria-hidden="true"></span>Coming soon</span>
+    <h1 data-domain>lumen.studio</h1>
+    <p class="tagline">Something new is taking shape here. Check back soon, or say hello in the meantime.</p>
+    <a class="cta" href="mailto:hello@example.com">Say hello</a>
+    <ul class="links">
+      <li><a href="https://github.com/">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+      <li><a href="https://instagram.com/">Instagram</a></li>
+    </ul>
+    <!-- ======================================== -->
+  </main>
+  <footer>&copy; <span data-year>2026</span> <span data-domain>lumen.studio</span></footer>
+
+  <script>
+    // Optional: show the real domain automatically so one file works on every site.
+    (function () {
+      var h = location.hostname.replace(/^www\./, "");
+      if (h && h !== "localhost" && !/^[\d.]+$/.test(h)) {
+        document.querySelectorAll("[data-domain]").forEach(function (el) { el.textContent = h; });
+        document.title = h;
+      }
+      document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+    })();
+  </script>
+</body>
+</html>

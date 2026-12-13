@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lumen.studio</title>
+<meta name="description" content="Something new is on its way.">
+<meta name="theme-color" content="#f3ede2">
+<style>
+  /* ===== THEME: change these to re-skin the page ===== */
+  :root {
+    --paper: #f3ede2;
+    --ink: #1c1a17;
+    --muted: #5e574d;
+    --accent: #c2410c;      /* burnt orange */
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  /* =================================================== */
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: var(--paper); color: var(--ink); font-family: var(--serif);
+    min-height: 100vh; min-height: 100dvh;
+    display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr);
+    overflow-x: hidden;
+  }
+  .masthead, .colophon {
+    font-family: var(--sans); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    padding: 1.25rem clamp(1.25rem, 5vw, 4rem); color: var(--muted);
+  }
+  .masthead { border-bottom: 1px solid var(--ink); margin: 0 clamp(1.25rem, 5vw, 4rem); padding-left: 0; padding-right: 0; }
+
+  main { padding: clamp(2rem, 8vh, 6rem) clamp(1.25rem, 5vw, 4rem); align-self: center; }
+  h1 {
+    font-weight: 400; margin: 0; line-height: .9; letter-spacing: -.035em;
+    font-size: clamp(3.5rem, 15vw, 12rem); overflow-wrap: anywhere;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .reveal > * { display: inline-block; opacity: 0; transform: translateY(.4em); animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  .reveal > em { animation-delay: .25s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  .row { display: grid; grid-template-columns: minmax(0, 34rem) auto; gap: 2rem 4rem; align-items: end; margin-top: clamp(1.5rem, 5vh, 3rem); }
+  .tagline { font-size: clamp(1.2rem, 2.6vw, 1.7rem); line-height: 1.35; margin: 0; font-style: italic; }
+  .tagline::first-letter { font-size: 1.1em; color: var(--accent); }
+  .cta {
+    font-family: var(--sans); font-weight: 600; font-size: 1rem; color: var(--ink); text-decoration: none;
+    display: inline-flex; align-items: center; gap: .75rem; padding: .9rem 0; border-bottom: 2px solid var(--ink);
+    white-space: nowrap; justify-self: start;
+  }
+  .cta .arrow { display: inline-block; transition: transform .25s; }
+  .cta:hover { color: var(--accent); border-color: var(--accent); }
+  .cta:hover .arrow { transform: translateX(6px); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+  .colophon { border-top: 1px solid var(--ink); margin: 0 clamp(1.25rem, 5vw, 4rem); padding-left: 0; padding-right: 0; }
+  .colophon ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .colophon a { color: var(--muted); text-decoration: none; }
+  .colophon a:hover { color: var(--ink); text-decoration: underline; }
+
+  .ticker { overflow: hidden; white-space: nowrap; font-style: italic; font-size: clamp(1rem, 2vw, 1.25rem); color: var(--muted); padding: 1rem 0; }
+  .ticker div { display: inline-block; animation: scroll 40s linear infinite; }
+  .ticker span { padding: 0 1.5rem; }
+  .ticker span::after { content: "✦"; color: var(--accent); font-style: normal; padding-left: 3rem; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal > * { animation: none; opacity: 1; transform: none; }
+    .ticker div { animation: none; } .cta .arrow { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <!-- ===== CONTENT: edit the text below ===== -->
+  <header class="masthead">
+    <span>Vol. 01 &mdash; A new chapter</span>
+    <span>Est. <span data-year>2026</span></span>
+  </header>
+
+  <main>
+    <h1 class="reveal" aria-label="lumen.studio" data-domain-label>
+      <span aria-hidden="true" data-domain-name>lumen</span><em aria-hidden="true"><span data-domain-tld>.studio</span></em>
+    </h1>
+    <div class="row">
+      <p class="tagline">Something new is being written here. The first pages arrive soon. Until then, the door is open.</p>
+      <a class="cta" href="mailto:hello@example.com">Write to us <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </main>
+
+  <div>
+    <div class="ticker" aria-hidden="true"><div>
+      <span>Coming soon</span><span>Ideas in progress</span><span>Made with care</span><span>Stay tuned</span>
+      <span>Coming soon</span><span>Ideas in progress</span><span>Made with care</span><span>Stay tuned</span>
+    </div></div>
+    <footer class="colophon">
+      <span>&copy; <span data-domain>lumen.studio</span></span>
+      <ul>
+        <li><a href="https://github.com/">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+        <li><a href="https://instagram.com/">Instagram</a></li>
+      </ul>
+    </footer>
+  </div>
+  <!-- ======================================== -->
+
+  <script>
+    // Optional: show the real domain automatically; split it so the TLD gets the accent.
+    (function () {
+      var h = location.hostname.replace(/^www\./, "");
+      if (h && h !== "localhost" && !/^[\d.]+$/.test(h)) {
+        var i = h.indexOf(".");
+        var name = i > 0 ? h.slice(0, i) : h, tld = i > 0 ? h.slice(i) : "";
+        document.querySelector("[data-domain-name]").textContent = name;
+        document.querySelector("[data-domain-tld]").textContent = tld;
+        document.querySelector("[data-domain-label]").setAttribute("aria-label", h);
+        document.querySelectorAll("[data-domain]").forEach(function (el) { el.textContent = h; });
+        document.title = h;
+      }
+      document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+    })();
+  </script>
+</body>
+</html>

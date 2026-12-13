@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lumen.studio</title>
+<meta name="description" content="Nothing here yet.">
+<meta name="theme-color" content="#fff7ef">
+<style>
+  /* ===== THEME: change these to re-skin the page ===== */
+  :root {
+    --bg: #fff7ef;
+    --text: #33203a;
+    --muted: #6b5670;
+    --blob-a: #ff9f8a;   /* gradient the blobs are painted with */
+    --blob-b: #ffc4e1;
+    --blob-c: #c9b8ff;
+    --font: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, sans-serif;
+  }
+  /* =================================================== */
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); display: grid; place-items: center; overflow: hidden; }
+  /* gooey: blur then sharpen alpha, so blobs melt into each other */
+  .lamp { position: fixed; inset: 0; filter: url(#goo); opacity: .75; pointer-events: none; }
+  .lamp div { position: absolute; border-radius: 50%; background: linear-gradient(160deg, var(--blob-a), var(--blob-b) 55%, var(--blob-c)); background-attachment: fixed; }
+  .l1 { width: 26vmin; height: 26vmin; left: 10%; bottom: -10%; animation: rise 19s ease-in-out infinite; }
+  .l2 { width: 18vmin; height: 18vmin; left: 30%; bottom: -10%; animation: rise 23s ease-in-out -6s infinite; }
+  .l3 { width: 32vmin; height: 32vmin; right: 8%; bottom: -15%; animation: rise 27s ease-in-out -12s infinite; }
+  .l4 { width: 14vmin; height: 14vmin; right: 28%; bottom: -10%; animation: rise 17s ease-in-out -3s infinite; }
+  .l5 { width: 22vmin; height: 22vmin; left: 52%; bottom: -10%; animation: rise 25s ease-in-out -16s infinite; }
+  .pool { width: 140vw !important; height: 30vmin !important; left: -20vw; bottom: -18vmin; border-radius: 50% !important; }
+  .top { width: 140vw !important; height: 24vmin !important; left: -20vw; top: -16vmin; border-radius: 50% !important; }
+  .follow { width: 16vmin; height: 16vmin; left: 0; top: 0; transform: translate(-50vw, -50vh); transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  @keyframes rise {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-95vh) scale(.8, 1.1); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  main { position: relative; text-align: center; padding: 2.25rem 2rem; max-width: 40rem; margin: 1rem;
+    background: rgba(255,247,239,.6); border-radius: 2rem; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .emoji { font-size: 2rem; display: inline-block; animation: wobble 4s ease-in-out infinite; }
+  @keyframes wobble { 50% { transform: rotate(14deg) translateY(-4px); } }
+  h1 { margin: .5rem 0 .75rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; font-size: clamp(2.5rem, 9vw, 5.5rem); overflow-wrap: anywhere; }
+  p { margin: 0 auto; font-size: clamp(1.05rem, 2.3vw, 1.25rem); color: var(--muted); max-width: 26rem; line-height: 1.5; font-weight: 500; }
+  .hi { display: inline-block; margin-top: 1.75rem; padding: .7rem 1.4rem; border-radius: 99px; text-decoration: none; font-weight: 700;
+    color: var(--text); background: #fff; box-shadow: 0 6px 20px -8px rgba(51,32,58,.35); transition: transform .2s; }
+  .hi:hover { transform: translateY(-2px) rotate(-2deg); }
+  .hi:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lamp div, .emoji { animation: none !important; } .follow { display: none; } .hi { transition: none; }
+    .l1 { bottom: 20%; } .l3 { bottom: 45%; } .l5 { bottom: 65%; }
+  }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="14"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/></filter>
+  </svg>
+  <div class="lamp" aria-hidden="true">
+    <div class="pool"></div><div class="top"></div>
+    <div class="l1"></div><div class="l2"></div><div class="l3"></div><div class="l4"></div><div class="l5"></div>
+    <div class="follow"></div>
+  </div>
+
+  <main>
+    <!-- ===== CONTENT: edit the text below ===== -->
+    <span class="emoji" aria-hidden="true">&#127793;</span>
+    <h1 data-domain>lumen.studio</h1>
+    <p>Hi there! Nothing much here yet. Just some blobs, keeping the place warm.</p>
+    <a class="hi" href="mailto:hello@example.com">Say hi &rarr;</a>
+    <!-- ======================================== -->
+  </main>
+  <script>
+    // Shows the real domain automatically, so one file works on every site.
+    (function () {
+      var h = location.hostname.replace(/^www\./, "");
+      if (h && h !== "localhost" && !/^[\d.]+$/.test(h)) {
+        document.querySelectorAll("[data-domain]").forEach(function (el) { el.textContent = h; });
+        document.title = h;
+      }
+      document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+    })();
+  </script>
+  <script>
+    // One blob lazily follows the pointer and melts into the others.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var f = document.querySelector(".follow");
+      addEventListener("pointermove", function (e) {
+        f.style.transform = "translate(" + (e.clientX - f.offsetWidth / 2) + "px," + (e.clientY - f.offsetHeight / 2) + "px)";
+      });
+    }
+  </script>
+</body>
+</html>

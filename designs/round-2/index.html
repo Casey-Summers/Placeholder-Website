@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placeholder page: round 2</title>
+<style>
+  :root { --bg: #ececea; --card: #fff; --ink: #18181b; --muted: #57575f; --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.5; }
+  header { padding: 2.5rem clamp(1rem, 4vw, 3rem) 1rem; max-width: 90rem; margin: 0 auto; }
+  h1 { margin: 0 0 .4rem; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -.02em; }
+  header p { margin: 0; color: var(--muted); max-width: 48rem; }
+  .toolbar { margin-top: 1.25rem; display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; font-size: .9rem; }
+  .toolbar button { font: inherit; padding: .4rem .9rem; border-radius: 99px; border: 1px solid #c8c8c4; background: #fff; cursor: pointer; }
+  .toolbar button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); gap: 1.5rem; padding: 1rem clamp(1rem, 4vw, 3rem) 4rem; max-width: 90rem; margin: 0 auto; }
+  article { background: var(--card); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18); display: flex; flex-direction: column; }
+  .frame { position: relative; aspect-ratio: var(--ratio, 16 / 10); overflow: hidden; background: #ddd; transition: aspect-ratio .3s; }
+  .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: auto; }
+  .body { padding: 1.1rem 1.25rem 1.35rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+  h2 { margin: 0; font-size: 1.15rem; }
+  h2 small { font-weight: 500; color: var(--muted); font-size: .85rem; margin-left: .4rem; }
+  .body p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .body strong { color: var(--ink); font-weight: 600; }
+  .open { margin-top: auto; padding-top: .5rem; }
+  .open a { color: var(--ink); font-weight: 600; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <p style="margin-bottom:.5rem"><a href="../index.html">&larr; Round 1</a></p>
+  <h1>Round 2: light, personal takes on Aurora</h1>
+  <p>Five light-mode variations on Aurora&rsquo;s soft drifting colour, written to feel personal rather than like an advert. Same setup as before: one dependency-free <code>index.html</code> each, colours in CSS variables at the top, text in one marked block, and the real domain swapped in automatically once hosted. The previews are live, so move your pointer over them.</p>
+  <div class="toolbar" role="group" aria-label="Preview size">
+    <span>Preview as:</span>
+    <button type="button" data-w="1440" data-ratio="16 / 10" aria-pressed="true">Desktop</button>
+    <button type="button" data-w="390" data-ratio="9 / 16" aria-pressed="false">Phone</button>
+  </div>
+</header>
+
+<main>
+  <article>
+    <div class="frame"><iframe src="06-mist/index.html" title="Mist design preview" loading="lazy"></iframe></div>
+    <div class="body">
+      <h2>06 &middot; Mist <small>closest to Aurora</small></h2>
+      <p>Aurora flipped to daylight: peach, periwinkle, pink and mint light drifting on warm white, a frosted "Nothing here yet" pill and a gentle underlined "Say hi" instead of a button.</p>
+      <p><strong>Reusable because:</strong> Four glow colours set the mood, and the layout is the simplest of the five.</p>
+      <p class="open"><a href="06-mist/index.html">Open Mist full screen &rarr;</a></p>
+    </div>
+  </article>
+  <article>
+    <div class="frame"><iframe src="07-watercolour/index.html" title="Watercolour design preview" loading="lazy"></iframe></div>
+    <div class="body">
+      <h2>07 &middot; Watercolour <small>soft, handmade, gentle</small></h2>
+      <p>The colour blobs bleed at the edges like paint on textured paper, with an italic serif name and "The paint is still drying here."</p>
+      <p><strong>Reusable because:</strong> Swap the four wash colours for any palette. It suits arty or quieter personal sites.</p>
+      <p class="open"><a href="07-watercolour/index.html">Open Watercolour full screen &rarr;</a></p>
+    </div>
+  </article>
+  <article>
+    <div class="frame"><iframe src="08-lava/index.html" title="Lava lamp design preview" loading="lazy"></iframe></div>
+    <div class="body">
+      <h2>08 &middot; Lava lamp <small>playful, squishy, warm</small></h2>
+      <p>Gooey blobs rise and melt into each other like a lava lamp, and one follows your pointer and merges in. Rounded type on a frosted card.</p>
+      <p><strong>Reusable because:</strong> Three blob colours and one line of text to change. It's the most fun one, but still minimal.</p>
+      <p class="open"><a href="08-lava/index.html">Open Lava lamp full screen &rarr;</a></p>
+    </div>
+  </article>
+  <article>
+    <div class="frame"><iframe src="09-pearl/index.html" title="Pearl design preview" loading="lazy"></iframe></div>
+    <div class="body">
+      <h2>09 &middot; Pearl <small>dreamy, shimmery, calm</small></h2>
+      <p>A slowly turning iridescent sheen behind a frosted glass card. The name shimmers now and then, and a soft highlight follows your pointer.</p>
+      <p><strong>Reusable because:</strong> Four pastel sheen colours. The card keeps the text readable whatever the colours are.</p>
+      <p class="open"><a href="09-pearl/index.html">Open Pearl full screen &rarr;</a></p>
+    </div>
+  </article>
+  <article>
+    <div class="frame"><iframe src="10-sunrise/index.html" title="Sunrise design preview" loading="lazy"></iframe></div>
+    <div class="body">
+      <h2>10 &middot; Sunrise <small>cosy, hopeful, friendly</small></h2>
+      <p>A warm sky gradient with a sun that rises as the page loads and clouds drifting past. It greets visitors by their time of day.</p>
+      <p><strong>Reusable because:</strong> Sky and sun colours can be changed to dusk, dawn or noon. The greeting makes it feel personal on any domain.</p>
+      <p class="open"><a href="10-sunrise/index.html">Open Sunrise full screen &rarr;</a></p>
+    </div>
+  </article>
+</main>
+
+<script>
+  // Render each preview at a real viewport width, then scale it down to fit its card.
+  var W = 1440;
+  function fit() {
+    document.querySelectorAll(".frame").forEach(function (f) {
+      var ifr = f.querySelector("iframe"), s = f.clientWidth / W;
+      ifr.style.width = W + "px"; ifr.style.height = (f.clientHeight / s) + "px";
+      ifr.style.transform = "scale(" + s + ")";
+    });
+  }
+  document.querySelectorAll(".toolbar button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      W = +b.dataset.w;
+      document.querySelectorAll(".frame").forEach(function (f) { f.style.setProperty("--ratio", b.dataset.ratio); });
+      document.querySelectorAll(".toolbar button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      setTimeout(fit, 320); fit();
+    });
+  });
+  addEventListener("resize", fit); fit();
+</script>
+</body>
+</html>

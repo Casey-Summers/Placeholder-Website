@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placeholder page: five design proposals</title>
+<style>
+  :root { --bg: #ececea; --card: #fff; --ink: #18181b; --muted: #57575f; --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.5; }
+  header { padding: 2.5rem clamp(1rem, 4vw, 3rem) 1rem; max-width: 90rem; margin: 0 auto; }
+  h1 { margin: 0 0 .4rem; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -.02em; }
+  header p { margin: 0; color: var(--muted); max-width: 48rem; }
+  .toolbar { margin-top: 1.25rem; display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; font-size: .9rem; }
+  .toolbar button { font: inherit; padding: .4rem .9rem; border-radius: 99px; border: 1px solid #c8c8c4; background: #fff; cursor: pointer; }
+  .toolbar button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); gap: 1.5rem; padding: 1rem clamp(1rem, 4vw, 3rem) 4rem; max-width: 90rem; margin: 0 auto; }
+  article { background: var(--card); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18); display: flex; flex-direction: column; }
+  .frame { position: relative; aspect-ratio: var(--ratio, 16 / 10); overflow: hidden; background: #ddd; transition: aspect-ratio .3s; }
+  .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: auto; }
+  .body { padding: 1.1rem 1.25rem 1.35rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+  h2 { margin: 0; font-size: 1.15rem; }
+  h2 small { font-weight: 500; color: var(--muted); font-size: .85rem; margin-left: .4rem; }
+  .body p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .body strong { color: var(--ink); font-weight: 600; }
+  .open { margin-top: auto; padding-top: .5rem; }
+  .open a { color: var(--ink); font-weight: 600; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <p style="margin:0 0 .5rem"><a href="round-2/index.html">Round 2: light, personal takes on Aurora &rarr;</a></p>
+  <h1>Placeholder page: five design proposals</h1>
+  <p>One static page, reusable on any domain. Each design is a single dependency-free <code>index.html</code>: colours and fonts live in CSS variables at the top, the text sits in one marked block, and a tiny script swaps in the real domain name automatically once it is hosted. The previews below are live, so hover and move your pointer over them.</p>
+  <div class="toolbar" role="group" aria-label="Preview size">
+    <span>Preview as:</span>
+    <button type="button" data-w="1440" data-ratio="16 / 10" aria-pressed="true">Desktop</button>
+    <button type="button" data-w="390" data-ratio="9 / 16" aria-pressed="false">Phone</button>
+  </div>
+</header>
+
+<main>
+  <article>
+    <div class="frame"><iframe src="01-aurora/index.html" title="Aurora design preview" loading="lazy"></iframe></div>
+    <div class="body">
+      <h2>01 &middot; Aurora <small>dark, dreamy, techy</small></h2>
+      <p>Slowly drifting colour light behind a glassy "coming soon" pill and a big gradient name. Calm, premium, a little magical.</p>
+      <p><strong>Reusable because:</strong> three glow colours set the whole mood, so a brand palette drops straight in. Works for apps, studios and personal sites.</p>
+      <p class="open"><a href="01-aurora/index.html">Open Aurora full screen &rarr;</a></p>
+    </div>
+  </article>
+
+  <article>
+    <div class="frame"><iframe src="02-editorial/index.html" title="Editorial design preview" loading="lazy"></iframe></div>
+    <div class="body">
+      <h2>02 &middot; Editorial <small>warm, literary, crafted</small></h2>
+      <p>A magazine cover: oversized serif name with an italic accent on the domain ending, masthead rules and a slow ticker along the bottom.</p>
+      <p><strong>Reusable because:</strong> it splits any domain into name and ending automatically; swap paper and accent colours for anything from a bakery to a law firm.</p>
+      <p class="open"><a href="02-editorial/index.html">Open Editorial full screen &rarr;</a></p>
+    </div>
+  </article>
+
+  <article>
+    <div class="frame"><iframe src="03-terminal/index.html" title="Terminal design preview" loading="lazy"></iframe></div>
+    <div class="body">
+      <h2>03 &middot; Terminal <small>playful, nerdy, interactive</small></h2>
+      <p>A little terminal window that types out <code>whoami</code>, a status message and a contact command, with a blinking cursor at the end.</p>
+      <p><strong>Reusable because:</strong> each line is just a command and an answer, so the "script" is easy to rewrite; one colour variable flips it from green to amber or anything else.</p>
+      <p class="open"><a href="03-terminal/index.html">Open Terminal full screen &rarr;</a></p>
+    </div>
+  </article>
+
+  <article>
+    <div class="frame"><iframe src="04-playground/index.html" title="Playground design preview" loading="lazy"></iframe></div>
+    <div class="body">
+      <h2>04 &middot; Playground <small>bright, friendly, fun</small></h2>
+      <p>Chunky rounded type on a dotted cream background, bobbing shapes that drift away from your pointer, letters that wiggle on hover and a sticker-style button.</p>
+      <p><strong>Reusable because:</strong> five shape colours plus background and ink; works for kids' brands, events, creative side projects and anything that should feel welcoming.</p>
+      <p class="open"><a href="04-playground/index.html">Open Playground full screen &rarr;</a></p>
+    </div>
+  </article>
+
+  <article>
+    <div class="frame"><iframe src="05-swiss/index.html" title="Swiss design preview" loading="lazy"></iframe></div>
+    <div class="body">
+      <h2>05 &middot; Swiss <small>clean, confident, professional</small></h2>
+      <p>International-style grid: huge tight sans-serif name, a faint 12-column grid, a spinning "coming soon" badge, live local time and a red accent.</p>
+      <p><strong>Reusable because:</strong> pure typography and one accent colour, so it suits consultancies, agencies and portfolios, and still looks deliberate with any name length.</p>
+      <p class="open"><a href="05-swiss/index.html">Open Swiss full screen &rarr;</a></p>
+    </div>
+  </article>
+</main>
+
+<script>
+  // Render each preview at a real viewport width, then scale it down to fit its card.
+  var W = 1440;
+  function fit() {
+    document.querySelectorAll(".frame").forEach(function (f) {
+      var ifr = f.querySelector("iframe"), s = f.clientWidth / W;
+      ifr.style.width = W + "px"; ifr.style.height = (f.clientHeight / s) + "px";
+      ifr.style.transform = "scale(" + s + ")";
+    });
+  }
+  document.querySelectorAll(".toolbar button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      W = +b.dataset.w;
+      document.querySelectorAll(".frame").forEach(function (f) { f.style.setProperty("--ratio", b.dataset.ratio); });
+      document.querySelectorAll(".toolbar button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      setTimeout(fit, 320); fit();
+    });
+  });
+  addEventListener("resize", fit); fit();
+</script>
+</body>
+</html>
