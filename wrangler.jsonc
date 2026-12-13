@@ -1,0 +1,12 @@
+{
+  // Cloudflare Worker serving the placeholder page as static assets.
+  // Only the ./public folder is deployed; ./designs stays local for development.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "placeholder-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    // Any unknown path (e.g. /foo) shows the same welcome page instead of a 404.
+    "not_found_handling": "single-page-application"
+  }
+}
